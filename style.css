@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap');
 :root{color-scheme:light dark;--bg:#eef3ee;--ink:#14312b;--card:#fbfdfb;--soft:#4b645d;--a:#c9d8ff;--b:#ffd3e1;--c:#f4e58a}
 @media(prefers-color-scheme:dark){:root{--bg:#10201d;--ink:#e8f1ec;--card:#19302b;--soft:#a9c0b8;--a:#27376b;--b:#62293f;--c:#514710}}
 *{box-sizing:border-box}
@@ -28,3 +29,15 @@ footer{padding-top:70px;padding-bottom:40px}
 dialog{border:0;padding:0;background:none;max-width:95vw}
 dialog img{max-width:95vw;max-height:90vh;cursor:zoom-out}
 dialog::backdrop{background:#000c}
+
+/* cute pink theme */
+:root{--bg:#fff0f5;--ink:#5c1f3d;--card:#fffafc;--soft:#8a4a68;--a:#ffd0e0;--b:#f3d9fb;--c:#ffe0d6}
+@media(prefers-color-scheme:dark){:root{--bg:#2a1020;--ink:#ffe6ef;--card:#451a33;--soft:#e4b4c9;--a:#5e2142;--b:#4a2456;--c:#5c2a2c}}
+body{font-family:Nunito,system-ui,sans-serif;background-image:radial-gradient(#ff8fb733 3px,transparent 4px);background-size:34px 34px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;letter-spacing:0}
+h1,h2{color:light-dark(#c2185b,#ff9cc2)}
+h2::after{content:" \2665";font-size:.7em}
+article{border:3px dashed #e8759f;box-shadow:0 8px 0 #e8759f40;transition:transform .2s}
+article:hover{transform:translateY(-4px)}
+article a,nav a{display:inline-block;background:var(--card);border:2px solid #e8759f;border-radius:99px;padding:5px 18px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
