@@ -41,3 +41,11 @@ article{border:3px dashed #e8759f;box-shadow:0 8px 0 #e8759f40;transition:transf
 article:hover{transform:translateY(-4px)}
 article a,nav a{display:inline-block;background:var(--card);border:2px solid #e8759f;border-radius:99px;padding:5px 18px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+
+/* swipeable gallery */
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}
+.shots button{flex:0 0 100%;scroll-snap-align:center}
+.shots img{height:min(60vw,480px);object-fit:contain}
+.arrows{display:flex;justify-content:center;gap:16px;margin-top:12px}
+.arrows button{font-size:1.4rem;width:48px;height:48px;border-radius:50%;border:2px solid #e8759f;background:var(--card);color:var(--ink);cursor:pointer}
+.tech h3{font-size:1.3rem;margin-top:28px}
