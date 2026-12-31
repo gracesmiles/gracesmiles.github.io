@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princeton Graduate Student Hub | Grace Best</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html#work">Back to all work</a></nav>
+<main>
+<br>
+<article>
+<h3>Princeton Graduate Student Hub</h3>
+<p>January to May 2026. One place for graduate students to discover social events, and for organization officers to manage them.</p>
+<ul class="tags"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>JavaScript</li><li>Bootstrap</li><li>FullCalendar</li><li>Render</li></ul>
+
+<p>Students browse a calendar, search, filter, favorite events and export them to Google Calendar. Officers create recurring events or import them through iCal links. Administrators manage organizations and users.</p>
+<p>Sign-in uses Microsoft Entra ID, with separate permissions for students, officers and administrators.</p>
+
+<p><a href="https://graduate-student-hub.onrender.com/">Open the live app</a> (Princeton sign-in required)</p>
+</article>
+<section class="gallery"><h2>Screenshots</h2><div class="shots"><button><img src="images/hub-calendar.png" alt="Event calendar with filters"></button><button><img src="images/hub-event.png" alt="Event details"></button><button><img src="images/hub-officer.png" alt="Officer form for adding an event"></button><button><img src="images/hub-admin.png" alt="Administrator dashboard"></button><button><img src="images/hub-architecture.png" alt="System architecture"></button></div></section>
+<section class="tech">
+<h2>Technical implementation</h2>
+<h3>Authentication and access control</h3>
+<p>Sign-in through Microsoft Entra ID, with three roles. Students browse and interact with events, officers manage their own organizations’ events, and administrators manage organizations, officers and other administrators.</p>
+<h3>Event management</h3>
+<p>Create, edit and delete events with descriptions, times, organization, location, categories, RSVP links and flyers. Events can repeat daily, weekly or monthly until a chosen end date, with consistent editing across instances.</p>
+<h3>Calendar and search</h3>
+<p>An interactive weekly calendar built with FullCalendar. Filters for organization, location and event type combine with keyword search, favorites and jumping to matching upcoming events.</p>
+<h3>Google Calendar integration</h3>
+<p>Students export single events. Officers import events from external calendars through iCal links and preview them before adding.</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
