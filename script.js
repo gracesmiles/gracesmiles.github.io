@@ -9,7 +9,7 @@ document.querySelectorAll('.shots img').forEach(img => {
   const button = img.parentElement;
   const hide = () => {
     const gallery = button.closest('.gallery');
-    button.remove();
+    (button.closest('figure') || button).remove();
     if (!gallery.querySelector('img')) gallery.remove();
   };
   if (img.complete && !img.naturalWidth) hide();
@@ -19,4 +19,19 @@ document.querySelectorAll('.shots img').forEach(img => {
     big.alt = img.alt;
     box.showModal();
   });
+});
+
+// Arrow buttons for each gallery (swiping works on its own)
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const track = gallery.querySelector('.shots');
+  const arrows = document.createElement('div');
+  arrows.className = 'arrows';
+  [['\u2190', 'Previous screenshot', -1], ['\u2192', 'Next screenshot', 1]].forEach(([icon, label, direction]) => {
+    const button = document.createElement('button');
+    button.textContent = icon;
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', () => track.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' }));
+    arrows.append(button);
+  });
+  gallery.append(arrows);
 });

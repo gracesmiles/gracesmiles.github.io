@@ -36,7 +36,7 @@ dialog::backdrop{background:#000c}
 body{font-family:Nunito,system-ui,sans-serif;background-image:radial-gradient(#ff8fb733 3px,transparent 4px);background-size:34px 34px}
 h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;letter-spacing:0}
 h1,h2{color:light-dark(#c2185b,#ff9cc2)}
-/*h2::after{content:" \2665";font-size:.7em} - heart */
+h2::after{content:" \2665";font-size:.7em}
 article{border:3px dashed #e8759f;box-shadow:0 8px 0 #e8759f40;transition:transform .2s}
 article:hover{transform:translateY(-4px)}
 article a,nav a{display:inline-block;background:var(--card);border:2px solid #e8759f;border-radius:99px;padding:5px 18px;text-decoration:none}
@@ -49,3 +49,7 @@ article a,nav a{display:inline-block;background:var(--card);border:2px solid #e8
 .arrows{display:flex;justify-content:center;gap:16px;margin-top:12px}
 .arrows button{font-size:1.4rem;width:48px;height:48px;border-radius:50%;border:2px solid #e8759f;background:var(--card);color:var(--ink);cursor:pointer}
 .tech h3{font-size:1.3rem;margin-top:28px}
+
+.shots figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;text-align:center}
+.shots figure button{width:100%}
+figcaption{margin:10px auto 0;max-width:60ch;color:var(--soft)}
