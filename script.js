@@ -30,7 +30,15 @@ document.querySelectorAll('.gallery').forEach(gallery => {
     const button = document.createElement('button');
     button.textContent = icon;
     button.setAttribute('aria-label', label);
-    button.addEventListener('click', () => track.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' }));
+    button.addEventListener('click', () => {
+      const slides = [...track.children];
+      const lefts = slides.map(slide => slide.offsetLeft - slides[0].offsetLeft);
+      // Find the slide in view, then step and wrap around at either end
+      const current = lefts.reduce((best, left, i) =>
+        Math.abs(left - track.scrollLeft) < Math.abs(lefts[best] - track.scrollLeft) ? i : best, 0);
+      const next = (current + direction + slides.length) % slides.length;
+      track.scrollTo({ left: lefts[next], behavior: 'smooth' });
+    });
     arrows.append(button);
   });
   gallery.append(arrows);
